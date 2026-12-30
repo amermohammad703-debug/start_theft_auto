@@ -86,6 +86,53 @@ def _leaves(m, clumps, count, size, col, rng, centre, low, high, droop=0.):
 
 BARK = (.30, .22, .15)
 
+def _sprigs(m, clumps, count, size, col, rng, centre, low, high):
+    """Pointed two-sided leaves as real geometry, for shrubs (they are part of the world mesh, which cuts nothing)."""
+    c, rx, ry = clumps[0]
+    for _ in range(count):
+        d = _unit((rng.gauss(0,1), abs(rng.gauss(0,1))*.8, rng.gauss(0,1)))
+        r = .92 + .3*rng.random()
+        p = (c[0] + d[0]*rx*r, c[1] + d[1]*ry*r, c[2] + d[2]*rx*r)
+        a = _unit(tuple(d[k] + rng.gauss(0,.7) for k in range(3)))
+        b = _unit((d[1]*a[2]-d[2]*a[1], d[2]*a[0]-d[0]*a[2], d[0]*a[1]-d[1]*a[0]))
+        s = size * (.75 + .5*rng.random())
+        q = [tuple(p[k] - a[k]*s for k in range(3)), tuple(p[k] + b[k]*s*.48 for k in range(3)),
+             tuple(p[k] + a[k]*s for k in range(3)), tuple(p[k] - b[k]*s*.48 for k in range(3))]
+        n = _unit(tuple((p[k] - centre[k]) + (0, .6, 0)[k] for k in range(3)))
+        cc = _shade(col, (.85 + .5*max(0., min(1., (p[1] - low) / max(.1, high - low)))) * (.82 + .36*rng.random()))
+        for i, j, k in ((0,1,2), (0,2,3), (0,2,1), (0,3,2)):
+            m.tri((q[i], q[j], q[k]), (cc,)*3, (n,)*3)
+
+def _cards(m, clumps, count, half, col, rng, centre, low, high, droop=0.):
+    """Leaf sprays: small square cards just off the crown's surface; the game cuts each into separate leaves
+    (kind 6 with u of 2 or more, see MarketLight::makeLeaves)."""
+    total = sum(rx*ry for _, rx, ry in clumps)
+    for c, rx, ry in clumps:
+        for _ in range(max(1, round(count * rx*ry / total))):
+            d = _unit((rng.gauss(0,1), rng.gauss(0,1), rng.gauss(0,1)))
+            r = .82 + .34*rng.random()
+            p = (c[0] + d[0]*rx*r, c[1] + d[1]*ry*r - droop*rng.random(), c[2] + d[2]*rx*r)
+            face = _unit(tuple(d[k] + rng.gauss(0,.55) for k in range(3)))
+            a = _unit((rng.gauss(0,1), rng.gauss(0,1), rng.gauss(0,1)))
+            a = _unit((face[1]*a[2]-face[2]*a[1], face[2]*a[0]-face[0]*a[2], face[0]*a[1]-face[1]*a[0]))
+            b = (face[1]*a[2]-face[2]*a[1], face[2]*a[0]-face[0]*a[2], face[0]*a[1]-face[1]*a[0])
+            s = half * (.8 + .4*rng.random())
+            q = [tuple(p[k] + a[k]*s*i + b[k]*s*j for k in range(3)) for i, j in ((-1,-1),(1,-1),(1,1),(-1,1))]
+            n = _unit(tuple((p[k] - centre[k]) + (0, .8, 0)[k] for k in range(3)))
+            h = max(0., min(1., (p[1] - low) / max(.1, high - low)))
+            cc = _shade(col, (.72 + .62*h) * (.84 + .34*rng.random()))
+            card = 2 + 2*rng.randrange(1, 16)
+            uv = ((card, 0), (card+1, 0), (card+1, 1), (card, 1))
+            for tri in ((0,1,2), (0,2,3), (0,2,1), (0,3,2)):
+                for i in tri: m.rows.append([*q[i], *uv[i], *cc, *n, KIND])
+
+def _crown(m, clumps, col, rng, centre, low, high, near, half, core=.5, droop=0., lumps=.3):
+    """A dim inner mass so the crown is not see-through, wrapped in leaf sprays. The far copy has fewer, bigger ones."""
+    far = m.far; m.far = True; m.clumps = 0
+    for c, rx, ry in clumps: _clump(m, c, rx*core/1.18, ry*core/1.18, _shade(col,.92), rng, centre, low, high, lumps)
+    m.far = far
+    _cards(m, clumps, 20 if far else near, half*(2.2 if far else 1.), col, rng, centre, low, high, droop)
+
 def _broadleaf(m, x, y, z, rng):
     s = .85 + .4*rng.random()
     col = rng.choice([(.22,.36,.13), (.27,.39,.14), (.19,.32,.15), (.31,.40,.13)])
@@ -101,8 +148,7 @@ def _broadleaf(m, x, y, z, rng):
         if i % 2 == 0: _limb(m, top, c, .085*s, .03*s, BARK, 4)
     clumps.append(((x + rng.uniform(-.3,.3)*s, y + 4.35*s, z + rng.uniform(-.3,.3)*s), .8*s, .66*s))
     low, high = y + 2.3*s, y + 5.0*s
-    for c, rx, ry in clumps: _clump(m, c, rx*.9, ry*.9, _shade(col,.9), rng, centre, low, high)
-    _leaves(m, clumps, 180, .19*s, col, rng, centre, low, high)
+    _crown(m, clumps, col, rng, centre, low, high, 120, .34*s)
 
 def _stonepine(m, x, y, z, rng):
     s = .85 + .35*rng.random()
@@ -120,8 +166,7 @@ def _stonepine(m, x, y, z, rng):
         clumps.append((c, rng.uniform(.8,1.0)*s, rng.uniform(.38,.48)*s))
         _limb(m, (top[0], top[1]-.6*s, top[2]), c, .07*s, .03*s, bark, 4)
     low, high = y + 3.6*s, y + 5.1*s
-    for c, rx, ry in clumps: _clump(m, c, rx*.92, ry*.9, _shade(col,.9), rng, centre, low, high)
-    _leaves(m, clumps, 180, .18*s, col, rng, centre, low, high)
+    _crown(m, clumps, col, rng, centre, low, high, 120, .30*s)
 
 def _cypress(m, x, y, z, rng):
     h = rng.uniform(4.8, 6.6); w = h * rng.uniform(.115, .14)
@@ -132,7 +177,7 @@ def _cypress(m, x, y, z, rng):
     jit = [[.82 + .34*rng.random() for _ in range(sides)] for _ in range(levels+1)]
     def point(j, i):
         i %= sides; a = i*math.tau/sides + j*.31
-        r = w*prof[j]*jit[j][i]; yy = y + .55 + (h-.55)*j/levels + (jit[j][i]-1)*.25
+        r = w*.74*prof[j]*jit[j][i]; yy = y + .55 + (h-.55)*j/levels + (jit[j][i]-1)*.25
         n = _unit((math.cos(a), .28, math.sin(a)))
         c = _shade(col, (.62 + .6*j/levels) * (.72 + .55*(jit[j][i]-.82)/.34*.8))
         return (x + r*math.cos(a), yy, z + r*math.sin(a)), c, n
@@ -142,7 +187,7 @@ def _cypress(m, x, y, z, rng):
             for t in ((a,b,c), (a,c,d)):
                 m.tri([q[0] for q in t], [q[1] for q in t], [q[2] for q in t])
     clumps = [((x, y + .55 + (h-.55)*f, z), w*pr, h*.11) for f, pr in ((.2,.98),(.42,.98),(.64,.8),(.84,.45))]
-    _leaves(m, clumps, 150, .14, col, rng, (x, y+h*.45, z), y+.5, y+h)
+    _cards(m, clumps + [((x, y + .55 + (h-.55)*f, z), w*pr, h*.09) for f, pr in ((.08,.7),(.53,.95),(.94,.22))], 16 if m.far else 110, .40 if m.far else .22, col, rng, (x, y+h*.45, z), y+.5, y+h)
 
 def _olive(m, x, y, z, rng):
     s = .85 + .35*rng.random()
@@ -160,8 +205,7 @@ def _olive(m, x, y, z, rng):
         clumps.append(((end[0], end[1]+.25*s, end[2]), .9*s, .66*s))
     clumps.append(((x, y + 2.85*s, z), .95*s, .7*s))
     low, high = y + 1.7*s, y + 3.6*s
-    for c, rx, ry in clumps: _clump(m, c, rx*.78, ry*.74, col, rng, centre, low, high, .24)
-    _leaves(m, clumps, 240, .16*s, _shade(col,1.08), rng, centre, low, high, .18)
+    _crown(m, clumps, _shade(col,1.08), rng, centre, low, high, 165, .29*s, .38, .18, .3)
 
 STYLES = {'broadleaf': _broadleaf, 'stonepine': _stonepine, 'cypress': _cypress, 'olive': _olive}
 

@@ -41,6 +41,7 @@ struct Trees{
     }
     template<class Light> void draw(Light& lighting,float ex,float ez,bool shadow){
         rw::Matrix still;still.setIdentity();still.update();
+        if(!shadow)lighting.beginLeaves();
         for(auto& b:blocks){
             const float dx=std::max({b.x0-ex,ex-b.x1,0.f}),dz=std::max({b.z0-ez,ez-b.z1,0.f}),d2=dx*dx+dz*dz;
             if(!shadow&&d2>farReach*farReach)continue;
@@ -48,5 +49,6 @@ struct Trees{
             for(auto& t:b.trees){const float x=t.x-ex,z=t.z-ez;
                 lighting.draw(*(x*x+z*z<nearReach*nearReach?full:light)[size_t(t.shape)],&t.at,false);}
         }
+        if(!shadow)lighting.endLeaves();
     }
 };

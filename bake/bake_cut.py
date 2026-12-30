@@ -622,8 +622,8 @@ def _green(c):return c[1]>c[0]*1.02 and c[1]>c[2]*1.3 and c[1]<.5
 def _mean(pts):return tuple(sum(p[k] for p in pts)/len(pts) for k in (5,6,7))
 def _shrub(x,y,z,rx,h,col):
     r_=random.Random(int(x*131)*7919+int(z*113));m_=treegen._Mesh(True);centre=(x,y+h*.35,z)
-    treegen._clump(m_,(x,y+h*.45,z),rx*.82,h*.55,col,r_,centre,y,y+h,.2);m_.far=False
-    treegen._leaves(m_,[((x,y+h*.45,z),rx*.82,h*.55)],6,.13,col,r_,centre,y,y+h)
+    treegen._clump(m_,(x,y+h*.42,z),rx*.66,h*.46,col,r_,centre,y,y+h,.22);m_.far=False
+    treegen._sprigs(m_,[((x,y+h*.45,z),rx*.84,h*.55)],16,min(.15,.06+rx*.09),col,r_,centre,y,y+h)
     return m_.rows
 yard=shrubs=palmhearts=0
 _trunks=[c for _d in [b for _,b in meshes.values()]+[out] for v in _d.values() for c in _comps(v) if c[3][1]-c[2][1]>2. and c[3][0]-c[2][0]<.9 and c[3][2]-c[2][2]<.9]

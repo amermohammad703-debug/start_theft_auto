@@ -1372,7 +1372,7 @@ void main(){
 }
 )GL";
     static constexpr const char* shadowVS=R"GL(#version 330 core
-layout(location=0)in vec3 pos;layout(location=2)in vec3 rgb;uniform mat4 model,light;uniform vec4 tireCenter;
+layout(location=0)in vec3 pos;layout(location=1)in vec2 uv;layout(location=2)in vec3 rgb;layout(location=4)in float kind;uniform mat4 model,light;uniform vec4 tireCenter;
 void main(){vec4 q=model*vec4(pos,1);
 if(tireCenter.w>0.){
     float y=q.y-tireCenter.y;
@@ -1384,7 +1384,8 @@ if(tireCenter.w>0.){
         q.xyz+=axle*clamp(dot(axle,q.xyz-tireCenter.xyz)*10.,-1.,1.)*.036*foot;
     }
 }
-gl_Position=light*q;}
+gl_Position=light*q;if(kind>5.5&&kind<6.5&&uv.x>1.5)gl_Position=vec4(2.,2.,2.,1.);
+}
 )GL";
     static constexpr const char* shadowFS=R"GL(#version 330 core
 void main(){}
@@ -1539,6 +1540,46 @@ public:
         const auto at=v.find("uniform int greenery;\n");v.erase(at,std::string("uniform int greenery;\n").size());
         return v;
     }
+    // Trees' leaf cards (surface 6, u of 2 and up) are cut into leaf shapes. Cutting pixels out costs a GPU
+    // some of its early rejection, so only the programs that draw trees do it; everything else is untouched.
+    // Their uniforms are copied from the main program each time, so the two always light alike.
+    struct Copied{GLint from,to;GLenum type;};
+    struct LeafProgram{GLuint of=0,id=0;std::vector<Copied> uniforms;};
+    LeafProgram leafFull,leafFast;GLuint beforeLeaves=0;
+    static LeafProgram makeLeaves(GLuint of,const char*vs,const char*fs){
+        std::string f=fs;const auto at=f.find("void main(){");
+        f.insert(at+12,"\n if(surface==6&&texuv.x>1.5){float card=floor(texuv.x*.5);vec2 p=vec2(texuv.x-2.*card,texuv.y);if(length(p-.5)>.53)discard;"
+            "vec2 g=p*3.,c=floor(g),l=g-c-.5;float h=fract(sin(dot(c+card*vec2(1.7,4.3),vec2(12.9898,78.233)))*43758.5453),a=h*6.283;"
+            "l=mat2(cos(a),sin(a),-sin(a),cos(a))*l;if(abs(l.x)>.6||abs(l.y)>.37*(1.-l.x*l.x*2.75))discard;}\n");
+        LeafProgram out;out.of=of;out.id=program(vs,f.c_str());
+        GLint n=0;glGetProgramiv(out.id,GL_ACTIVE_UNIFORMS,&n);
+        for(GLint i=0;i<n;++i){char name[128];GLint size=0;GLenum type=0;glGetActiveUniform(out.id,GLuint(i),sizeof(name),nullptr,&size,&type,name);
+            std::string base=name;const auto br=base.rfind("[0]");if(br!=std::string::npos&&br==base.size()-3)base.erase(br);
+            for(GLint e=0;e<size;++e){const std::string full=size>1?base+"["+std::to_string(e)+"]":std::string(name);
+                const GLint from=glGetUniformLocation(of,full.c_str()),to=glGetUniformLocation(out.id,full.c_str());
+                if(from>=0&&to>=0)out.uniforms.push_back({from,to,type});}}
+        return out;
+    }
+    void beginLeaves(){
+        LeafProgram& l=shade==shadeFast?leafFast:leafFull;
+        if(!l.id){if(shade==shadeFast){const std::string v=fastVS();l=makeLeaves(shade,v.c_str(),fastFS);}else l=makeLeaves(shade,meshVS,meshFS);}
+        glUseProgram(l.id);
+        for(const auto&u:l.uniforms){GLfloat f[16];GLint v[4];
+            switch(u.type){
+            case GL_FLOAT:glGetUniformfv(l.of,u.from,f);glUniform1fv(u.to,1,f);break;
+            case GL_FLOAT_VEC2:glGetUniformfv(l.of,u.from,f);glUniform2fv(u.to,1,f);break;
+            case GL_FLOAT_VEC3:glGetUniformfv(l.of,u.from,f);glUniform3fv(u.to,1,f);break;
+            case GL_FLOAT_VEC4:glGetUniformfv(l.of,u.from,f);glUniform4fv(u.to,1,f);break;
+            case GL_FLOAT_MAT3:glGetUniformfv(l.of,u.from,f);glUniformMatrix3fv(u.to,1,GL_FALSE,f);break;
+            case GL_FLOAT_MAT4:glGetUniformfv(l.of,u.from,f);glUniformMatrix4fv(u.to,1,GL_FALSE,f);break;
+            case GL_INT_VEC2:glGetUniformiv(l.of,u.from,v);glUniform2iv(u.to,1,v);break;
+            case GL_INT_VEC3:glGetUniformiv(l.of,u.from,v);glUniform3iv(u.to,1,v);break;
+            case GL_INT_VEC4:glGetUniformiv(l.of,u.from,v);glUniform4iv(u.to,1,v);break;
+            default:glGetUniformiv(l.of,u.from,v);glUniform1iv(u.to,1,v);break;
+            }}
+        beforeLeaves=shade;shade=l.id;locateShade();
+    }
+    void endLeaves(){shade=beforeLeaves;locateShade();glUseProgram(shade);}
     bool shadowsOn=true,effects=true,fullSky=true;
     // Glow, night haze and worn surfaces, set by play from MEDIUM up; 0 leaves frames as they were.
     int fx=0;GLuint wearMap=0,cone=0;
