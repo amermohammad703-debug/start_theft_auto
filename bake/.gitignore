@@ -1,0 +1,10 @@
+*
+!*.py
+!*.hpp
+!*.cpp
+!*.inc
+!*.java
+!*.sh
+!*.md
+!*.txt
+!.gitignore

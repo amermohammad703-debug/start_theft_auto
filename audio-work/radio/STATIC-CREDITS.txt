@@ -1,0 +1,9 @@
+STATION-SWITCH SOUND (static.m4a)
+
+Contains a one-second excerpt of "Radiostatictstorm.wav" by Couch-scratching-cats.
+Source: https://commons.wikimedia.org/wiki/File:Radiostatictstorm.wav
+Source dedication: CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/).
+Changes: excerpt, band filtering, level and envelope changes, with newly synthesized
+receiver sweeps and a short original synthesizer/drum phrase; AAC encoding.
+No shortwave archive recording or samples from any song are used in this effect.
+The new station-switch effect is made available under the CC0 1.0 dedication.

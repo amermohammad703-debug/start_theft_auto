@@ -1,0 +1,13 @@
+Engine clips 41-50: each recording's page on Freesound says CC0 1.0 (public domain), https://creativecommons.org/publicdomain/zero/1.0/ . Read Dec 26.
+Changes: short loop cut from the recording, pitch and loudness driven to imitate idle, revs and gear changes, AAC.
+
+41. "Sedan engine loop" by Dmitry_mansurev64 | https://freesound.org/people/Dmitry_mansurev64/sounds/748027/
+42. "Synth Car Engine Loop 1_1" by Joao_Janz | https://freesound.org/people/Joao_Janz/sounds/482664/
+43. "car_idle_loop.wav" by AndrewAlexander | https://freesound.org/people/AndrewAlexander/sounds/369053/
+44. "engine3_idle_loop.wav" by ReadeOnly | https://freesound.org/people/ReadeOnly/sounds/186940/
+45. "Vehicle_Car_Peugeot_308_Idle_Exterior_Loop_Mono_02.wav" by Nox_Sound | https://freesound.org/people/Nox_Sound/sounds/522225/
+46. "Car engine idle" by Iridiuss | https://freesound.org/people/Iridiuss/sounds/349170/
+47. "IDLE_ENGINE_001.ogg" by pgi | https://freesound.org/people/pgi/sounds/216563/
+48. "Car engine idle 2" by Iridiuss | https://freesound.org/people/Iridiuss/sounds/349171/
+49. "T4-19TD-2000-Engine-Loop.wav" by grauxonen | https://freesound.org/people/grauxonen/sounds/679693/
+50. "Bus Motor/Engine Sound Loop" by qubodup | https://freesound.org/people/qubodup/sounds/54909/

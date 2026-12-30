@@ -1,0 +1,66 @@
+Engine audition clips 1-20: credits
+
+Licence as declared on each Wikimedia Commons page: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+STATUS: not confirmed. All 20 Commons pages are tagged 'License review needed (audio)': the uploads came from YouTube and no Commons reviewer has confirmed the licence there.
+Changes to every clip: 7-second excerpt from the time shown, mixed to mono, loudness changed, short fade in/out, re-encoded to AAC 24 kHz. No pitch change or looping.
+
+1. Audi S8 Plus | "Luxury Car Audi S8 Plus Plus 2016 - Full Acceleration 0 to 310 KMH" by JOE (YouTube) | from 42 s
+   https://commons.wikimedia.org/wiki/File:Audi_S8_Plus_-_engine_and_exhaust_sound_(YouTube_savydrqvszE).opus
+   original: https://www.youtube.com/watch?v=savydrqvszE
+2. Austin Healey | "Austin Healey 100M sound accelerate!! 1080p HD" by Supper Car (YouTube) | from 23.5 s
+   https://commons.wikimedia.org/wiki/File:Austin_Healey_-_engine_and_exhaust_sound_(YouTube_Sry9AwH-3F0).opus
+   original: https://www.youtube.com/watch?v=Sry9AwH-3F0
+3. BMW M1 | "BMW M1 ProCar Engine Start, Pure Straight-Six Sound and Overview" by Heup Motorsport (YouTube) | from 157.5 s
+   https://commons.wikimedia.org/wiki/File:BMW_M1_-_engine_and_exhaust_sound_(YouTube_7gVkkRConA4).opus
+   original: https://www.youtube.com/watch?v=7gVkkRConA4
+4. Chevrolet Bel Air | "Exhaust Sound 1955 Chevy Bel Air Dreamgoatinc Hot Rod Classic and Muscle Cars" by DREAMGOATINC (YouTube) | from 189.5 s
+   https://commons.wikimedia.org/wiki/File:Chevrolet_Bel_Air_-_engine_and_exhaust_sound_(YouTube_h2EslS4y9Ds).opus
+   original: https://www.youtube.com/watch?v=h2EslS4y9Ds
+5. Chevrolet Chevelle | "MATTE BLACK Chevrolet Chevelle SS Brutal Sound + Acceleration,sport cars video, sport cars 2016," by Best Sport CARS Video (YouTube) | from 0 s
+   https://commons.wikimedia.org/wiki/File:Chevrolet_Chevelle_-_engine_and_exhaust_sound_(YouTube_i8AoOUTIMIk).opus
+   original: https://www.youtube.com/watch?v=i8AoOUTIMIk
+6. Datsun 280Z | "My Friend's 1977 Datsun 280z (reving, exhaust flames, fly by and in car)" by backpain4 (YouTube) | from 36.5 s
+   https://commons.wikimedia.org/wiki/File:Datsun_280Z_-_engine_and_exhaust_sound_(YouTube_7Pi9iqSjA_M).opus
+   original: https://www.youtube.com/watch?v=7Pi9iqSjA_M
+7. Ferrari 296 | "Ferrari 296 GTB A superlative hybrid car with a a mid-rear V6 coupled with a rear electric motor" by Supercars and beyond (YouTube) | from 0.5 s
+   https://commons.wikimedia.org/wiki/File:Ferrari_296_-_engine_and_exhaust_sound_(YouTube_b9Qx9rpCsA0).opus
+   original: https://www.youtube.com/watch?v=b9Qx9rpCsA0
+8. Ferrari F12 berlinetta | "Arab Ferrari F12 Berlinetta Driving In London Engine Sound and Pursuit" by Luxury Cars Videos (YouTube) | from 4 s
+   https://commons.wikimedia.org/wiki/File:Ferrari_F12_berlinetta_-_engine_and_exhaust_sound_(YouTube_YGefdcd6d80).opus
+   original: https://www.youtube.com/watch?v=YGefdcd6d80
+9. Ferrari F40 | "Ferrari F40 - Burnout and Sounds" by Car Trends (YouTube) | from 0 s
+   https://commons.wikimedia.org/wiki/File:Ferrari_F40_-_engine_and_exhaust_sound_(YouTube_yfF5gtwxBzY).opus
+   original: https://www.youtube.com/watch?v=yfF5gtwxBzY
+10. Ford Bronco (1979) | "1979 Ford Bronco 5.8 V8 – Classic American 4x4 Exhaust Sound" by LUNI Classic Cars (YouTube) | from 30 s
+   https://commons.wikimedia.org/wiki/File:Ford_Bronco_(1979)_-_engine_and_exhaust_sound_(YouTube_h49p3ivoHYI).opus
+   original: https://www.youtube.com/watch?v=h49p3ivoHYI
+11. Ford Thunderbird (1955) | "1955 Ford Thunderbird Exhaust Sound" by LUNI Classic Cars (YouTube) | from 58.5 s
+   https://commons.wikimedia.org/wiki/File:Ford_Thunderbird_(1955)_-_engine_and_exhaust_sound_(YouTube_KRMCr2o90FY).opus
+   original: https://www.youtube.com/watch?v=KRMCr2o90FY
+12. Kia Ceed | "Kia Ceed GT 204 PS Sound Heidenheim dcpvdo Autovideo 4K Carporn" by Digital Car Promotion (YouTube) | from 42 s
+   https://commons.wikimedia.org/wiki/File:Kia_Ceed_-_engine_and_exhaust_sound_(YouTube_g1jq9DLf0l8).opus
+   original: https://www.youtube.com/watch?v=g1jq9DLf0l8
+13. Lamborghini Huracan Performante | "2018 Lamborghini Huracan Performante Sound And Top Speed" by NewsTechCars (YouTube) | from 0 s
+   https://commons.wikimedia.org/wiki/File:Lamborghini_Huracan_Performante_-_engine_and_exhaust_sound_(YouTube_QsDJ3Y7k4qg).opus
+   original: https://www.youtube.com/watch?v=QsDJ3Y7k4qg
+14. Maserati GranCabrio | "Maserati GranCabrio MC Stradale RIDE Accelerations, Downshifts !" by Luxury Cars Videos (YouTube) | from 0 s
+   https://commons.wikimedia.org/wiki/File:Maserati_GranCabrio_-_engine_and_exhaust_sound_(YouTube_e3JISrkw2T0).opus
+   original: https://www.youtube.com/watch?v=e3JISrkw2T0
+15. Maserati Quattroporte | "Maserati Quattroporte exhaust v8 pure sound" by Luxury Car Video (YouTube) | from 117.5 s
+   https://commons.wikimedia.org/wiki/File:Maserati_Quattroporte_-_engine_and_exhaust_sound_(YouTube_y9DZtxQVQF4).opus
+   original: https://www.youtube.com/watch?v=y9DZtxQVQF4
+16. McLaren 675LT | "TWIN TURBO MCLAREN 675LT SOUND awesome sound" by DREAM CARS (YouTube) | from 6.5 s
+   https://commons.wikimedia.org/wiki/File:McLaren_675LT_-_engine_and_exhaust_sound_(YouTube_Uc0FP4UDuQ0).opus
+   original: https://www.youtube.com/watch?v=Uc0FP4UDuQ0
+17. Nissan Juke | "Nissan Juke Nismo-Sound,Revs" by AndCars (YouTube) | from 66.5 s
+   https://commons.wikimedia.org/wiki/File:Nissan_Juke_-_engine_and_exhaust_sound_(YouTube_m9Am72CCFuc).opus
+   original: https://www.youtube.com/watch?v=m9Am72CCFuc
+18. Nissan Silvia | "1JZ Nissan Silvia S15 Amazing Turbo Sound00h00m06s 00h01m09s" by NISSAN CARS (YouTube) | from 22.5 s
+   https://commons.wikimedia.org/wiki/File:Nissan_Silvia_-_engine_and_exhaust_sound_(YouTube_ugy3NWCI7H8).opus
+   original: https://www.youtube.com/watch?v=ugy3NWCI7H8
+19. Plymouth Duster | "DUSTER DRIVE BY DREAMGOATINC HOT ROD AND CLASSIC MUSCLE CARS DREAMGOATINC" by DREAMGOATINC (YouTube) | from 26 s
+   https://commons.wikimedia.org/wiki/File:Plymouth_Duster_-_engine_and_exhaust_sound_(YouTube_FWzja7TuZiw).opus
+   original: https://www.youtube.com/watch?v=FWzja7TuZiw
+20. Porsche 911 GT2 RS | "Porsche 911 GT2RS Sending it! (Revs + Fast Acceleration)" by CTF Cars (YouTube) | from 15 s
+   https://commons.wikimedia.org/wiki/File:Porsche_911_GT2_RS_-_engine_and_exhaust_sound_(YouTube_NPElshjsic4).opus
+   original: https://www.youtube.com/watch?v=NPElshjsic4
